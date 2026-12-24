@@ -319,10 +319,10 @@ class CADSandbox:
                     task_id=spec.task_id if spec else None,
                     code_sha256=code_sha,
                     exec_ok=False,
-                    exec_error=err[:2000],
+                    exec_error=err[-2000:],
                     exec_time_s=round(time.perf_counter() - t0, 3),
                     findings=[
-                        CheckFinding(category="execution", name="docker_crash", passed=False, detail=err[:500])
+                        CheckFinding(category="execution", name="docker_crash", passed=False, detail=err[-1000:])
                     ],
                     failure_bucket="kernel_runtime_error",
                 )
