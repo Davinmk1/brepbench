@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Geometry &amp; Physics Explorer — Davin Kaufmann</title>
+  <title>Geometry &amp; Physics Solver Outputs — Davin Kaufmann</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -26,7 +26,7 @@
     }
     .layout {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 330px 1fr;
       grid-template-rows: 52px 1fr;
       height: 100vh;
       width: 100vw;
@@ -56,27 +56,26 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .repo-links {
+    .header-links {
       display: flex;
-      gap: 14px;
-      font-size: 12px;
-      overflow-x: auto;
+      gap: 16px;
+      font-size: 12.5px;
     }
-    .repo-links a {
-      color: var(--muted);
+    .header-links a {
+      color: var(--ink);
       text-decoration: none;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 500;
       white-space: nowrap;
     }
-    .repo-links a:hover { color: var(--accent); }
+    .header-links a:hover { color: var(--accent); }
     aside {
       background: var(--panel);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
       padding: 14px;
-      gap: 14px;
+      gap: 12px;
+      overflow: hidden;
     }
     .section-label {
       font-size: 11px;
@@ -90,16 +89,17 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      max-height: 45vh;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
-      padding-right: 3px;
+      padding-right: 4px;
     }
     .dataset-btn {
       text-align: left;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 7px 9px;
+      padding: 8px 10px;
       cursor: pointer;
       transition: border-color 0.12s, background-color 0.12s;
     }
@@ -121,14 +121,14 @@
       gap: 6px;
     }
     .dataset-btn .sub {
-      font-size: 11.5px;
+      font-size: 11.2px;
       color: var(--muted);
       margin-top: 2px;
       line-height: 1.35;
     }
     .tag {
       font-size: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       padding: 1px 5px;
       border-radius: 4px;
       border: 1px solid var(--border);
@@ -140,10 +140,11 @@
     .tag.fail { color: var(--fail); border-color: #fecaca; background: #fef2f2; }
     .controls {
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .control-row {
       display: flex;
@@ -153,17 +154,17 @@
       color: var(--ink);
     }
     .control-row input[type="range"] {
-      width: 145px;
+      width: 150px;
       accent-color: var(--accent);
     }
     .btn-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1fr;
       gap: 6px;
     }
     .small-btn {
-      font-size: 12px;
-      padding: 6px 8px;
+      font-size: 11.5px;
+      padding: 6px 6px;
       border: 1px solid var(--border);
       border-radius: 5px;
       background: #fff;
@@ -174,7 +175,8 @@
     .small-btn.on { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .metrics {
       border-top: 1px solid var(--border);
-      padding-top: 12px;
+      padding-top: 10px;
+      flex-shrink: 0;
     }
     .metric-grid {
       display: grid;
@@ -184,17 +186,17 @@
     .metric-card {
       border: 1px solid var(--border);
       border-radius: 5px;
-      padding: 7px 8px;
+      padding: 6px 8px;
       background: #fafbfc;
     }
     .metric-card .k {
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--muted);
     }
     .metric-card .v {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       margin-top: 2px;
       color: var(--ink);
     }
@@ -208,16 +210,24 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 9px 12px;
-      max-width: 460px;
-      pointer-events: none;
+      padding: 10px 13px;
+      max-width: 470px;
     }
     .hud-top h2 { font-size: 13px; font-weight: 600; }
-    .hud-top p { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+    .hud-top p { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.42; }
+    .hud-top .hud-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .hud-top .hud-link:hover { text-decoration: underline; }
     .colorbar {
       position: absolute;
       bottom: 16px;
@@ -244,7 +254,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 10.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -280,43 +290,33 @@
     <header>
       <div class="brand">
         <h1>Geometry &amp; Physics Explorer</h1>
-        <span>Interactive 3D outputs from open-source CAD, FEA, DDG &amp; topology solvers</span>
+        <span>Davin Kaufmann · Interactive 3D outputs from open-source CAD, FEA &amp; mesh solvers</span>
       </div>
-      <nav class="repo-links">
-        <a href="https://github.com/Davinmk1/brepbench" target="_blank">brepbench</a>
-        <a href="https://github.com/Davinmk1/topo2cad" target="_blank">topo2cad</a>
-        <a href="https://github.com/Davinmk1/meshprobe" target="_blank">meshprobe</a>
-        <a href="https://github.com/Davinmk1/injmap" target="_blank">injmap</a>
-        <a href="https://github.com/Davinmk1/scan2brep" target="_blank">scan2brep</a>
-        <a href="https://github.com/Davinmk1/diffcsg" target="_blank">diffcsg</a>
-        <a href="https://github.com/Davinmk1/evalguard" target="_blank">evalguard</a>
-        <a href="https://github.com/Davinmk1/rolloutd" target="_blank">rolloutd</a>
-        <a href="https://github.com/Davinmk1/covopt" target="_blank">covopt</a>
-        <a href="https://github.com/Davinmk1/l2sim" target="_blank">l2sim</a>
+      <nav class="header-links">
+        <a href="https://github.com/Davinmk1" target="_blank">GitHub (All Repositories)</a>
+        <a href="https://github.com/Davinmk1/brepbench" target="_blank">brepbench Source</a>
       </nav>
     </header>
 
     <aside>
-      <div>
-        <div class="section-label">Verified Solver Artifacts</div>
-        <div class="dataset-list" id="datasetList"></div>
-      </div>
+      <div class="section-label">Verified Solver Outputs</div>
+      <div class="dataset-list" id="datasetList"></div>
 
       <div class="controls">
-        <div class="section-label">Viewport Controls</div>
+        <div class="section-label">Viewport</div>
         <div class="control-row" id="deformRow" style="display:none;">
-          <span>FEA Warp (<span id="deformVal">8x</span>)</span>
-          <input id="deformSlider" type="range" min="0" max="25" step="0.5" value="8" />
+          <span>Elastic Warp (<span id="deformVal">10x</span>)</span>
+          <input id="deformSlider" type="range" min="0" max="25" step="0.5" value="10" />
         </div>
         <div class="btn-row">
           <button class="small-btn" id="btnWire">Wireframe</button>
-          <button class="small-btn" id="btnSpin">Auto-Rotate</button>
+          <button class="small-btn" id="btnSpin">Rotate</button>
+          <button class="small-btn" id="btnReset">Reset</button>
         </div>
-        <button class="small-btn" id="btnReset">Reset Camera</button>
       </div>
 
       <div class="metrics">
-        <div class="section-label">Artifact Telemetry</div>
+        <div class="section-label">Telemetry</div>
         <div class="metric-grid" id="metricGrid"></div>
       </div>
     </aside>
@@ -324,8 +324,9 @@
     <main>
       <canvas id="viewport"></canvas>
       <div class="hud-top">
-        <h2 id="hudTitle">Loading dataset...</h2>
+        <h2 id="hudTitle">Loading...</h2>
         <p id="hudDesc"></p>
+        <a class="hud-link" id="hudLink" href="https://github.com/Davinmk1" target="_blank">View repository →</a>
       </div>
       <div class="colorbar" id="colorbar">
         <div class="cb-title" id="cbTitle">Scalar Field</div>
@@ -348,11 +349,13 @@
       {
         id: 'fea_plain_fail',
         file: 'data/fea_plain_fail.json',
-        title: 'C3D10 FEA: Un-gusseted Bracket',
+        repo: 'https://github.com/Davinmk1/brepbench',
+        repoLabel: 'Davinmk1/brepbench',
+        title: 'Structural FEA: Un-gusseted Bracket',
         tag: 'FAIL',
         tagClass: 'fail',
-        sub: 'Al 6061-T6 · 400 N load · p99 von Mises 143.6 MPa · SF 1.92',
-        desc: 'Quadratic 10-node tetrahedral (C3D10) linear elasticity solve on OpenCASCADE STEP. High bending stress concentrates at the un-gusseted inner bend fillet; use the FEA Warp slider to inspect elastic deflection.',
+        sub: 'C3D10 tet FEA · 400 N load · p99 stress 143.6 MPa · SF 1.92',
+        desc: 'Second-order 10-node tetrahedral linear elasticity solve on OpenCASCADE STEP. High bending stress concentrates at the inner bend root; drag the Elastic Warp slider to inspect deflection.',
         cmap: 'turbo',
         unit: 'MPa (von Mises)',
         defaultWarp: 10
@@ -360,94 +363,112 @@
       {
         id: 'fea_gusseted_pass',
         file: 'data/fea_gusseted_pass.json',
-        title: 'C3D10 FEA: Gusseted Bracket',
+        repo: 'https://github.com/Davinmk1/brepbench',
+        repoLabel: 'Davinmk1/brepbench',
+        title: 'Structural FEA: Gusseted Bracket',
         tag: 'PASS',
         tagClass: 'pass',
-        sub: 'Al 6061-T6 · 400 N load · p99 stress -65.5% · defl -85.1%',
-        desc: 'Adding dual side gussets shifts load into in-plane shear, dropping p99 von Mises stress from 143.6 MPa to 49.5 MPa and tip deflection from 0.901 mm to 0.135 mm under identical C3D10 boundary conditions.',
+        sub: 'C3D10 tet FEA · p99 stress -65.5% · tip deflection -85.1%',
+        desc: 'Adding dual side gussets shifts load into in-plane shear, dropping p99 von Mises stress from 143.6 MPa to 49.5 MPa and deflection from 0.901 mm to 0.135 mm under identical boundary conditions.',
         cmap: 'turbo',
         unit: 'MPa (von Mises)',
         defaultWarp: 10
       },
       {
+        id: 'diffcsg',
+        file: 'data/diffcsg_recovered_brep.json',
+        repo: 'https://github.com/Davinmk1/diffcsg',
+        repoLabel: 'Davinmk1/diffcsg',
+        title: 'Differentiable CSG Inverse CAD',
+        tag: 'SDF',
+        sub: 'Analytical SDF Jacobians + L-BFGS-B -> STEP (IoU 0.99996)',
+        desc: 'Parametric CSG solid recovered from a perturbed initial guess (IoU 0.34) via analytical-gradient L-BFGS-B with smooth-boolean sharpness continuation and compiled to watertight OpenCASCADE STEP.',
+        cmap: 'viridis',
+        unit: 'Surface Residual (mm)'
+      },
+      {
+        id: 'scan2brep',
+        file: 'data/scan2brep_showcase.json',
+        repo: 'https://github.com/Davinmk1/scan2brep',
+        repoLabel: 'Davinmk1/scan2brep',
+        title: 'Noisy 3D Scan to Analytic B-Rep',
+        tag: 'SCAN',
+        sub: 'RANSAC + LM primitives & 3D cell arrangement -> STEP (IoU 0.998)',
+        desc: 'Editable OpenCASCADE B-Rep reconstructed from a noisy point cloud with 3% outliers via analytic primitive fitting and ray-parity cell classification (120/120 held-out valid solids, min IoU 0.9933).',
+        cmap: 'solid',
+        solidColor: 0x0f766e
+      },
+      {
         id: 'topo2cad_simp',
         file: 'data/topo2cad_simp.json',
-        title: '3D SIMP Optimal Iso-Surface',
+        repo: 'https://github.com/Davinmk1/topo2cad',
+        repoLabel: 'Davinmk1/topo2cad',
+        title: '3D SIMP Topology Iso-Surface',
         tag: 'SIMP',
         sub: '3,920 H8 elements · 35% volume · watertight marching cubes',
-        desc: 'Converged 3D continuum SIMP density field (exact 24x24 H8 stiffness, adjoint compliance sensitivities, cone filter, OC updates) extracted at rho = 0.50.',
+        desc: 'Converged 3D continuum SIMP density field (exact 24x24 H8 stiffness, adjoint compliance sensitivities, cone filter, OC bisection) extracted as a closed surface at rho = 0.50.',
         cmap: 'solid',
         solidColor: 0xc2613a
       },
       {
         id: 'topo2cad_brep',
         file: 'data/topo2cad_brep.json',
-        title: 'Synthesized OpenCASCADE B-Rep',
+        repo: 'https://github.com/Davinmk1/topo2cad',
+        repoLabel: 'Davinmk1/topo2cad',
+        title: 'SIMP-Synthesized OpenCASCADE B-Rep',
         tag: 'STEP',
-        sub: 'Editable parametric B-Rep verified by independent C3D10 FEA',
-        desc: 'Manufacturable OpenCASCADE STEP solid synthesized directly from the 3D SIMP load paths, preserving analytic mounting bores and full-depth flanges.',
+        sub: 'Editable STEP solid · +12.1% specific stiffness in C3D10 FEA',
+        desc: 'CNC-machinable OpenCASCADE STEP solid synthesized directly from the 3D SIMP load paths and verified by independent 49.5k-DOF Gmsh C3D10 tetrahedral FEA against solid and mass-matched thin baselines.',
         cmap: 'solid',
         solidColor: 0x3b76a8
       },
       {
+        id: 'injmap_uv',
+        file: 'data/injmap_uv_hemisphere.json',
+        repo: 'https://github.com/Davinmk1/injmap',
+        repoLabel: 'Davinmk1/injmap',
+        title: 'SLIM Locally Injective Mapping',
+        tag: 'SLIM',
+        sub: 'Symmetric Dirichlet minimization · 0 inverted triangles',
+        desc: 'Pure NumPy/SciPy SLIM (Rabinovich et al.) with exact quadratic inversion-free line search guaranteeing det(J) > 0 on every triangle across all iterations.',
+        cmap: 'turbo',
+        unit: 'Symmetric Dirichlet E_SD'
+      },
+      {
+        id: 'injmap_arap',
+        file: 'data/injmap_arap_bend.json',
+        repo: 'https://github.com/Davinmk1/injmap',
+        repoLabel: 'Davinmk1/injmap',
+        title: '3D ARAP Surface Deformation',
+        tag: 'ARAP',
+        sub: 'Prefactored cotangent Laplacian · 1.38% mean edge strain',
+        desc: 'As-Rigid-As-Possible 60-degree multi-handle 3D deformation alternating vectorized SO(3) local rotations and prefactored sparse solves (5.3e-13 rigid-motion invariance).',
+        cmap: 'viridis',
+        unit: 'Local Edge Strain'
+      },
+      {
         id: 'meshprobe_geodesic',
         file: 'data/meshprobe_geodesic.json',
-        title: 'Heat Method Geodesics (DDG)',
+        repo: 'https://github.com/Davinmk1/meshprobe',
+        repoLabel: 'Davinmk1/meshprobe',
+        title: 'Heat Method Geodesics',
         tag: 'DDG',
-        sub: 'Pure NumPy/SciPy cotangent Laplacian + Crane (2013) flow',
-        desc: 'Intrinsic geodesic distance from a single source vertex solved via SuperLU prefactored heat diffusion, normalized gradient, and Poisson reconstruction (1.12% mean error vs analytic arc length).',
+        sub: 'Cotangent Laplacian + SuperLU heat flow · 1.12% mean error',
+        desc: 'Intrinsic geodesic distance from a single source vertex solved via prefactored heat diffusion, normalized gradient, and Poisson reconstruction (0.84 ms back-solve).',
         cmap: 'viridis',
         unit: 'Geodesic Distance'
       },
       {
         id: 'meshprobe_torus_k',
         file: 'data/meshprobe_torus_k.json',
-        title: 'Torus Discrete Gaussian Curvature',
+        repo: 'https://github.com/Davinmk1/meshprobe',
+        repoLabel: 'Davinmk1/meshprobe',
+        title: 'Discrete Gaussian Curvature',
         tag: 'DDG',
-        sub: 'Angle defect / Meyer mixed Voronoi · Gauss-Bonnet 9.14e-13',
-        desc: 'Discrete Gaussian curvature K on a torus: positive (elliptic) on the outer rim, negative (hyperbolic) on the inner throat, integrating to 0 (2*pi*chi) to machine precision.',
+        sub: 'Angle defect / Meyer Voronoi area · Gauss-Bonnet 9.14e-13',
+        desc: 'Discrete Gaussian curvature K on a torus: elliptic positive curvature on the outer rim, hyperbolic negative curvature on the inner throat, integrating to 0 to machine precision.',
         cmap: 'diverging',
         unit: 'Gaussian Curvature K'
-      },
-      {
-        id: 'injmap_arap',
-        file: 'data/injmap_arap_bend.json',
-        title: '3D ARAP Surface Deformation',
-        tag: 'ARAP',
-        sub: 'Prefactored cotangent Laplacian + local SO(3) SVD rotations',
-        desc: 'As-Rigid-As-Possible multi-handle 3D deformation minimizing local rigidity energy while preserving surface edge lengths.',
-        cmap: 'viridis',
-        unit: 'Local Edge Strain'
-      },
-      {
-        id: 'injmap_uv',
-        file: 'data/injmap_uv_hemisphere.json',
-        title: 'SLIM Locally Injective Mapping',
-        tag: 'SLIM',
-        sub: 'Symmetric Dirichlet minimization · 0 inverted triangles',
-        desc: 'Scalable Locally Injective Mapping (Rabinovich et al.) with exact quadratic inversion-free line search guaranteeing det(J) > 0 on every triangle.',
-        cmap: 'turbo',
-        unit: 'Symmetric Dirichlet E_SD'
-      },
-      {
-        id: 'scan2brep',
-        file: 'data/scan2brep_showcase.json',
-        title: 'scan2brep: Noisy Scan to B-Rep',
-        tag: 'SCAN',
-        sub: 'RANSAC + LM planes/cylinders/spheres/cones -> STEP (IoU 0.998)',
-        desc: 'Editable OpenCASCADE B-Rep solid reconstructed from a noisy 3D point cloud via analytic primitive fitting and 3D cell-arrangement ray-parity classification (120/120 held-out valid solids, min IoU 0.9933).',
-        cmap: 'solid',
-        solidColor: 0x0f766e
-      },
-      {
-        id: 'diffcsg',
-        file: 'data/diffcsg_recovered_brep.json',
-        title: 'diffcsg: Inverse CAD via SDF',
-        tag: 'SDF',
-        sub: 'Analytical SDF Jacobians + L-BFGS-B -> OpenCASCADE STEP (IoU 0.99996)',
-        desc: 'Parametric CSG solid recovered from perturbed initial guess via analytical-gradient L-BFGS-B with smooth-boolean sharpness continuation and compiled to watertight B-Rep STEP.',
-        cmap: 'viridis',
-        unit: 'Surface Residual (mm)'
       }
     ];
 
@@ -678,8 +699,7 @@
       if (data.is_watertight !== undefined) cards.push(['Watertight', data.is_watertight ? 'Yes' : 'No']);
       if (meta.gauss_bonnet_residual !== undefined) cards.push(['GB Residual', Number(meta.gauss_bonnet_residual).toExponential(2)]);
       if (meta.mean_rel_error_pct !== undefined) cards.push(['Mean Err', `${Number(meta.mean_rel_error_pct).toFixed(2)}%`]);
-      if (meta.flipped_triangles !== undefined) cards.push(['Flipped Tris', String(meta.flipped_triangles)]);
-      if (meta.brep_iou !== undefined) cards.push(['B-Rep IoU', Number(meta.brep_iou).toFixed(3)]);
+      if (meta.brep_iou !== undefined) cards.push(['B-Rep IoU', Number(meta.brep_iou).toFixed(4)]);
 
       grid.innerHTML = cards.slice(0, 6).map(([k, v]) =>
         `<div class="metric-card"><div class="k">${k}</div><div class="v">${v}</div></div>`
@@ -690,6 +710,9 @@
       document.querySelectorAll('.dataset-btn').forEach(b => b.classList.toggle('active', b.dataset.id === item.id));
       document.getElementById('hudTitle').textContent = item.title;
       document.getElementById('hudDesc').textContent = item.desc;
+      const hudLink = document.getElementById('hudLink');
+      hudLink.href = item.repo;
+      hudLink.textContent = `Source: ${item.repoLabel} →`;
 
       let data = loadedCache.get(item.id);
       if (!data) {
@@ -702,7 +725,7 @@
       const deformRow = document.getElementById('deformRow');
       const slider = document.getElementById('deformSlider');
       deformRow.style.display = hasDisp ? 'flex' : 'none';
-      const warp = hasDisp ? (item.defaultWarp ?? 8) : 0;
+      const warp = hasDisp ? (item.defaultWarp ?? 10) : 0;
       slider.value = String(warp);
       document.getElementById('deformVal').textContent = `${warp}x`;
 
@@ -746,7 +769,6 @@
           if (r.ok) available.push(item);
         } catch (_) {}
       }));
-      // Preserve catalog order
       const ordered = CATALOG.filter(c => available.some(a => a.id === c.id));
       for (const item of ordered) {
         const btn = document.createElement('button');
