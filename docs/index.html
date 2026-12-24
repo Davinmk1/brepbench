@@ -287,6 +287,7 @@
         <a href="https://github.com/Davinmk1/topo2cad" target="_blank">topo2cad</a>
         <a href="https://github.com/Davinmk1/meshprobe" target="_blank">meshprobe</a>
         <a href="https://github.com/Davinmk1/injmap" target="_blank">injmap</a>
+        <a href="https://github.com/Davinmk1/scan2brep" target="_blank">scan2brep</a>
         <a href="https://github.com/Davinmk1/diffcsg" target="_blank">diffcsg</a>
         <a href="https://github.com/Davinmk1/evalguard" target="_blank">evalguard</a>
         <a href="https://github.com/Davinmk1/rolloutd" target="_blank">rolloutd</a>
@@ -427,6 +428,16 @@
         desc: 'Scalable Locally Injective Mapping (Rabinovich et al.) with exact quadratic inversion-free line search guaranteeing det(J) > 0 on every triangle.',
         cmap: 'turbo',
         unit: 'Symmetric Dirichlet E_SD'
+      },
+      {
+        id: 'scan2brep',
+        file: 'data/scan2brep_showcase.json',
+        title: 'scan2brep: Noisy Scan to B-Rep',
+        tag: 'SCAN',
+        sub: 'RANSAC + LM planes/cylinders/spheres/cones -> STEP (IoU 0.998)',
+        desc: 'Editable OpenCASCADE B-Rep solid reconstructed from a noisy 3D point cloud via analytic primitive fitting and 3D cell-arrangement ray-parity classification (120/120 held-out valid solids, min IoU 0.9933).',
+        cmap: 'solid',
+        solidColor: 0x0f766e
       },
       {
         id: 'diffcsg',
