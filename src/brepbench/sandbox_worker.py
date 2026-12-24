@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import ast
+import contextlib
 import hashlib
+import io
 import json
 import sys
 import time
@@ -96,7 +98,10 @@ def _exec_cad_script(code: str) -> object:
         "__builtins__": safe_builtins,
         "b3d": b3d,
     }
-    exec(compile(code, "<cad_submission>", "exec"), namespace, namespace)  # noqa: S102
+    buf_out = io.StringIO()
+    buf_err = io.StringIO()
+    with contextlib.redirect_stdout(buf_out), contextlib.redirect_stderr(buf_err):
+        exec(compile(code, "<cad_submission>", "exec"), namespace, namespace)  # noqa: S102
 
     for key in ("result", "part", "model", "solid", "shape"):
         if key in namespace and isinstance(namespace[key], (b3d.Shape, b3d.BuildPart)):
@@ -191,9 +196,11 @@ def run_worker(payload: dict[str, object]) -> dict[str, object]:
 def main() -> None:
     raw = sys.stdin.read()
     payload = json.loads(raw)
-    out = run_worker(payload)
-    sys.stdout.write(json.dumps(out))
-    sys.stdout.flush()
+    real_stdout = sys.stdout
+    with contextlib.redirect_stdout(sys.stderr):
+        out = run_worker(payload)
+    real_stdout.write(json.dumps(out) + "\n")
+    real_stdout.flush()
 
 
 if __name__ == "__main__":

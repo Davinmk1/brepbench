@@ -394,6 +394,7 @@
     </div>
     <nav class="header-links">
       <a href="#repositories">Repositories</a>
+      <a href="https://huggingface.co/Davinmk" target="_blank">Hugging Face</a>
       <a href="https://github.com/Davinmk1" target="_blank">GitHub</a>
     </nav>
   </header>
@@ -452,12 +453,52 @@
   </section>
 
   <section class="repos-section" id="repositories">
-    <h2>Open-Source Repositories</h2>
-    <p class="lead">All repositories are MIT-licensed with reproducible benchmarks and automated Linux CI.</p>
+    <h2>Public Datasets, Models &amp; Open-Source Repositories</h2>
+    <p class="lead">MIT-licensed solvers, verified benchmarks, Hugging Face releases, and automated Linux CI.</p>
     <div class="repo-grid">
+      <a class="repo-card" href="https://huggingface.co/datasets/Davinmk/brepground-dfm-audit" target="_blank">
+        <div class="r-head"><span class="r-name">HF · brepground-dfm-audit</span><span class="r-area">10,857 STEP Audit · Parquet</span></div>
+        <p>Deterministic OpenCASCADE B-Rep validity, watertightness, wall-thickness, overhang, and 3-axis CNC accessibility audit of 10,857 real industrial STEP parts (CC BY 4.0).</p>
+      </a>
+      <a class="repo-card" href="https://huggingface.co/Davinmk/qwen25-coder-3b-cad-grpo" target="_blank">
+        <div class="r-head"><span class="r-name">HF · qwen25-coder-3b-cad-grpo</span><span class="r-area">Online RLVR · LoRA Adapter</span></div>
+        <p>4-bit BF16 LoRA adapter trained via online verifier-rewarded GRPO against live OpenCASCADE B-Rep/clearance gates (35% → 60% OOD validity, 30% → 75% held-out validity).</p>
+      </a>
       <a class="repo-card" href="https://github.com/Davinmk1/brepbench" target="_blank">
-        <div class="r-head"><span class="r-name">brepbench</span><span class="r-area">CAD Verification · FEA · Agents</span></div>
-        <p>Hardened Docker CAD verifier with quadratic C3D10 tetrahedral FEA, closed-loop visual/diagnostic repair ablations, BRepGround STEP auditing, and QLoRA trajectory export.</p>
+        <div class="r-head"><span class="r-name">brepbench</span><span class="r-area">CAD Verification · FEA · RLVR</span></div>
+        <p>Hardened Docker CAD verifier with quadratic C3D10 tetrahedral FEA, closed-loop visual/diagnostic repair ablations, 10k BRepGround STEP auditing, and online GRPO RLVR.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/neurocad" target="_blank">
+        <div class="r-head"><span class="r-name">neurocad</span><span class="r-area">Neuro-Symbolic CAD Solver</span></div>
+        <p>Separates discrete CSG topology synthesis from continuous dimension solving via affine-parameter SDF gradients and L-BFGS-B continuation compiled to verified STEP.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/geodiff" target="_blank">
+        <div class="r-head"><span class="r-name">geodiff</span><span class="r-area">Adjoint B-Rep Shape Opt</span></div>
+        <p>Discrete adjoint sensitivities on C3D10 tetrahedral FEA (1e-7 vs FD) optimizing OpenCASCADE CAD parameters directly under KS stress and deflection constraints.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/stepmodal" target="_blank">
+        <div class="r-head"><span class="r-name">stepmodal</span><span class="r-area">Modal &amp; Thermo-Elastic FEA</span></div>
+        <p>First-principles C3D10 generalized eigenfrequency solver (11-pt Keast mass) and coupled steady-state 3D heat conduction + thermal stress directly on STEP solids.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/brepgraph" target="_blank">
+        <div class="r-head"><span class="r-name">brepgraph</span><span class="r-area">B-Rep AAG &amp; UV-Net Grids</span></div>
+        <p>OpenCASCADE attributed adjacency graphs, (F, U, V, 7) UV-Net surface tokenizers, signed dihedral classification, and rule-based machining feature recognition.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/nurbsfit" target="_blank">
+        <div class="r-head"><span class="r-name">nurbsfit</span><span class="r-area">NURBS Kernel &amp; STEP Bridge</span></div>
+        <p>First-principles Piegl &amp; Tiller rational NURBS curves/surfaces, thin-plate regularized fitting, Hoschek parameter correction, and lossless OpenCASCADE STEP round-trip.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/geovox" target="_blank">
+        <div class="r-head"><span class="r-name">geovox</span><span class="r-area">Manifold Dual Contouring</span></div>
+        <p>SVD-regularized Hermite QEF Dual Contouring and crack-free adaptive octree simplification recovering sharp 90° CAD edges where Marching Cubes bevels.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/qemdec" target="_blank">
+        <div class="r-head"><span class="r-name">qemdec</span><span class="r-area">Topology-Safe QEM</span></div>
+        <p>Garland–Heckbert mesh simplification with exact Dey link-condition guards, foldover rejection, and CAD crease/boundary quadrics preserving Euler characteristic.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/meshcut" target="_blank">
+        <div class="r-head"><span class="r-name">meshcut</span><span class="r-area">N-RoSy Fields &amp; Cut Graphs</span></div>
+        <p>Face-based globally optimal N-RoSy tangent direction fields, exact singularity index sums, Erickson–Whittlesey homology cut-to-disk slicing, and Tutte unwrapping.</p>
       </a>
       <a class="repo-card" href="https://github.com/Davinmk1/diffcsg" target="_blank">
         <div class="r-head"><span class="r-name">diffcsg</span><span class="r-area">Differentiable CSG → STEP</span></div>
@@ -478,6 +519,10 @@
       <a class="repo-card" href="https://github.com/Davinmk1/meshprobe" target="_blank">
         <div class="r-head"><span class="r-name">meshprobe</span><span class="r-area">Discrete Differential Geometry</span></div>
         <p>Cotangent Laplacian, Meyer mixed Voronoi mass, discrete curvatures, Crane Heat Method geodesics, spectral LBO, and implicit fairing from scratch.</p>
+      </a>
+      <a class="repo-card" href="https://github.com/Davinmk1/verlcore" target="_blank">
+        <div class="r-head"><span class="r-name">verlcore</span><span class="r-area">RLVR Algorithms &amp; Diagnostics</span></div>
+        <p>Pure PyTorch GRPO, Dr.GRPO, DAPO Clip-Higher + dynamic sampling, RLOO, Schulman k3 KL estimators, response-length bias auditing, and Goodhart drift detection.</p>
       </a>
       <a class="repo-card" href="https://github.com/Davinmk1/evalguard" target="_blank">
         <div class="r-head"><span class="r-name">evalguard</span><span class="r-area">Statistical Evals</span></div>
@@ -530,6 +575,132 @@
         cmap: 'turbo',
         unit: 'MPa (von Mises)',
         defaultWarp: 10
+      },
+      {
+        id: 'geodiff_optimized',
+        file: 'data/geodiff_optimized.json',
+        repo: 'https://github.com/Davinmk1/geodiff',
+        repoLabel: 'Davinmk1/geodiff',
+        title: 'Adjoint-Optimized B-Rep Bracket',
+        tag: 'ADJOINT',
+        tagClass: 'pass',
+        sub: 'Discrete C3D10 adjoint · mass -30.9% (168.9 → 116.7 g)',
+        desc: 'OpenCASCADE CAD dimensions optimized via exact discrete adjoint sensitivities (1e-7 vs FD) under KS stress and deflection limits, verified on an independent 3.2 mm check mesh.',
+        cmap: 'turbo',
+        unit: 'MPa (von Mises)',
+        defaultWarp: 12
+      },
+      {
+        id: 'stepmodal_mode1',
+        file: 'data/stepmodal_mode1.json',
+        repo: 'https://github.com/Davinmk1/stepmodal',
+        repoLabel: 'Davinmk1/stepmodal',
+        title: '3D Modal Vibration: Mode 1',
+        tag: 'MODAL',
+        sub: 'C3D10 eigenproblem · 4,667 Hz (+3.55x over plain bracket)',
+        desc: 'First-principles generalized eigenproblem (K φ = ω² M φ) with 11-point Keast consistent mass on OpenCASCADE STEP. Use Elastic Warp to inspect the fundamental vibration mode shape.',
+        cmap: 'turbo',
+        unit: 'Normalized Mode Amplitude',
+        defaultWarp: 8
+      },
+      {
+        id: 'stepmodal_thermal',
+        file: 'data/stepmodal_thermal.json',
+        repo: 'https://github.com/Davinmk1/stepmodal',
+        repoLabel: 'Davinmk1/stepmodal',
+        title: 'Thermo-Elastic Heatsink (30 W)',
+        tag: 'THERM',
+        sub: 'Coupled 3D heat conduction · 47.1–53.8 °C · 0.960 K/W',
+        desc: 'Steady-state 3D C3D10 heat conduction with convective Robin fins coupled to thermo-elastic expansion and stress. Use Elastic Warp to inspect thermal bow.',
+        cmap: 'turbo',
+        unit: 'Temperature (°C)',
+        defaultWarp: 20
+      },
+      {
+        id: 'neurocad_before',
+        file: 'data/neurocad_before.json',
+        repo: 'https://github.com/Davinmk1/neurocad',
+        repoLabel: 'Davinmk1/neurocad',
+        title: 'NeuroCAD: Corrupted Proposal',
+        tag: 'FAIL',
+        tagClass: 'fail',
+        sub: 'Before continuous solve · keep-out & bore violations',
+        desc: 'Corrupted CSG topology proposal with 25–50% dimensional errors and shifted origin violating bore clearances, keep-out box, and bounding envelope.',
+        cmap: 'turbo',
+        unit: 'Constraint Violation'
+      },
+      {
+        id: 'neurocad_after',
+        file: 'data/neurocad_after.json',
+        repo: 'https://github.com/Davinmk1/neurocad',
+        repoLabel: 'Davinmk1/neurocad',
+        title: 'NeuroCAD: SDF-Solved STEP',
+        tag: 'PASS',
+        tagClass: 'pass',
+        sub: 'Analytical SDF L-BFGS-B solve · 0.006 mm bbox error',
+        desc: 'Same CSG topology after analytical-gradient SDF continuous constraint optimization and exact OpenCASCADE B-Rep verification (all bores open, zero keep-out intrusion).',
+        cmap: 'viridis',
+        unit: 'Constraint Residual'
+      },
+      {
+        id: 'geovox_dual_contour',
+        file: 'data/geovox_dual_contour.json',
+        repo: 'https://github.com/Davinmk1/geovox',
+        repoLabel: 'Davinmk1/geovox',
+        title: 'Manifold Dual Contouring (QEF)',
+        tag: 'DC',
+        sub: 'SVD Hermite QEF · 0.42° dihedral err vs 34.9° MC',
+        desc: 'Watertight 2-manifold Dual Contouring reconstruction of a slotted CAD plate with bore using truncated-SVD QEF vertex placement to preserve sharp 90° edges.',
+        cmap: 'viridis',
+        unit: 'Distance to CAD Surface (mm)'
+      },
+      {
+        id: 'qemdec_decimated',
+        file: 'data/qemdec_decimated.json',
+        repo: 'https://github.com/Davinmk1/qemdec',
+        repoLabel: 'Davinmk1/qemdec',
+        title: 'Crease-Safe 20x QEM Decimation',
+        tag: 'QEM',
+        sub: '536 faces · exact χ preserved · 0 inverted faces',
+        desc: 'Chamfered flange decimated 20x using Dey link-condition topology guards, normal-flip rejection, and CAD crease quadrics. Colored by vertex deviation from original surface.',
+        cmap: 'viridis',
+        unit: 'Vertex Deviation (mm)'
+      },
+      {
+        id: 'nurbsfit_surface',
+        file: 'data/nurbsfit_surface.json',
+        repo: 'https://github.com/Davinmk1/nurbsfit',
+        repoLabel: 'Davinmk1/nurbsfit',
+        title: 'Thin-Plate Regularized NURBS Fit',
+        tag: 'NURBS',
+        sub: 'Bicubic B-spline across 30% missing-data hole · STEP verified',
+        desc: 'First-principles Piegl & Tiller tensor-product B-spline fitted to noisy point samples with a 30% central cutout via exact thin-plate bending regularization and Hoschek parameter correction.',
+        cmap: 'diverging',
+        unit: 'Gaussian Curvature / Residual'
+      },
+      {
+        id: 'brepgraph_aag',
+        file: 'data/brepgraph_aag.json',
+        repo: 'https://github.com/Davinmk1/brepgraph',
+        repoLabel: 'Davinmk1/brepgraph',
+        title: 'B-Rep AAG Machining Features',
+        tag: 'AAG',
+        sub: '39 B-Rep faces · 19 recognized features after STEP round-trip',
+        desc: 'OpenCASCADE Attributed Adjacency Graph colored by recognized machining feature class (bores, counterbore, boss, fillets, chamfers, pockets, slots).',
+        cmap: 'turbo',
+        unit: 'Feature Class ID'
+      },
+      {
+        id: 'meshcut_crossfield',
+        file: 'data/meshcut_crossfield.json',
+        repo: 'https://github.com/Davinmk1/meshcut',
+        repoLabel: 'Davinmk1/meshcut',
+        title: '4-RoSy Cross Field & Cut Seams',
+        tag: 'ROSY',
+        sub: 'Face-based connection Laplacian · exact Poincaré–Hopf sum',
+        desc: 'Globally optimal 4-RoSy tangent direction field, exact discrete singularities, and Erickson–Whittlesey homology cut graph opening the surface to a topological disk.',
+        cmap: 'viridis',
+        unit: 'Cross-Field Alignment / Angle'
       },
       {
         id: 'diffcsg',
@@ -866,6 +1037,15 @@
       if (meta.p99_von_mises_mpa !== undefined) cards.push(['p99 Stress', `${Number(meta.p99_von_mises_mpa).toFixed(1)} MPa`]);
       if (meta.max_displacement_mm !== undefined) cards.push(['Max Defl', `${Number(meta.max_displacement_mm).toFixed(3)} mm`]);
       if (meta.safety_factor !== undefined) cards.push(['Safety Factor', `${Number(meta.safety_factor).toFixed(2)}x`]);
+      if (meta.mass_g !== undefined) cards.push(['Mass', `${Number(meta.mass_g).toFixed(1)} g`]);
+      if (meta.frequency_hz !== undefined) cards.push(['Mode 1 Freq', `${Math.round(Number(meta.frequency_hz)).toLocaleString()} Hz`]);
+      if (meta.t_max_c !== undefined) cards.push(['Peak Temp', `${Number(meta.t_max_c).toFixed(1)} °C`]);
+      if (meta.thermal_resistance_k_per_w !== undefined) cards.push(['R_th', `${Number(meta.thermal_resistance_k_per_w).toFixed(3)} K/W`]);
+      if (meta.bbox_error_mm !== undefined) cards.push(['BBox Err', `${Number(meta.bbox_error_mm).toFixed(3)} mm`]);
+      if (meta.num_brep_faces !== undefined) cards.push(['B-Rep Faces', `${meta.num_brep_faces}`]);
+      if (meta.euler_characteristic !== undefined) cards.push(['Euler χ', `${meta.euler_characteristic}`]);
+      if (meta.disk_euler_characteristic !== undefined) cards.push(['Cut Disk χ', `${meta.disk_euler_characteristic}`]);
+      if (meta.num_singularities !== undefined) cards.push(['Singularities', `${meta.num_singularities}`]);
       if (data.volume_mm3 !== undefined) cards.push(['Volume', `${Math.round(data.volume_mm3).toLocaleString()} mm³`]);
       if (data.is_watertight !== undefined) cards.push(['Watertight', data.is_watertight ? 'Yes' : 'No']);
       if (meta.gauss_bonnet_residual !== undefined) cards.push(['GB Residual', Number(meta.gauss_bonnet_residual).toExponential(2)]);

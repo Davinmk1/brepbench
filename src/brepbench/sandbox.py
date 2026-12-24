@@ -239,7 +239,33 @@ class CADSandbox:
                 failure_bucket="kernel_runtime_error",
             )
 
-        return VerifyResult.model_validate_json(proc.stdout)
+        raw_out = proc.stdout.strip()
+        try:
+            return VerifyResult.model_validate_json(raw_out)
+        except Exception:
+            for line in reversed(raw_out.splitlines()):
+                line = line.strip()
+                if line.startswith("{") and line.endswith("}"):
+                    try:
+                        return VerifyResult.model_validate_json(line)
+                    except Exception:
+                        continue
+            return VerifyResult(
+                task_id=spec.task_id if spec else None,
+                code_sha256=code_sha,
+                exec_ok=False,
+                exec_error=f"Invalid worker JSON output: {raw_out[:500]}",
+                exec_time_s=round(time.perf_counter() - t0, 3),
+                findings=[
+                    CheckFinding(
+                        category="execution",
+                        name="worker_protocol",
+                        passed=False,
+                        detail=f"Invalid worker JSON output: {raw_out[:240]}",
+                    )
+                ],
+                failure_bucket="kernel_runtime_error",
+            )
 
     def _run_docker(
         self,
@@ -334,4 +360,30 @@ class CADSandbox:
                 render_out.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(out_dir / "render.png", render_out)
 
-            return VerifyResult.model_validate_json(proc.stdout)
+            raw_out = proc.stdout.strip()
+            try:
+                return VerifyResult.model_validate_json(raw_out)
+            except Exception:
+                for line in reversed(raw_out.splitlines()):
+                    line = line.strip()
+                    if line.startswith("{") and line.endswith("}"):
+                        try:
+                            return VerifyResult.model_validate_json(line)
+                        except Exception:
+                            continue
+                return VerifyResult(
+                    task_id=spec.task_id if spec else None,
+                    code_sha256=code_sha,
+                    exec_ok=False,
+                    exec_error=f"Invalid worker JSON output: {raw_out[:500]}",
+                    exec_time_s=round(time.perf_counter() - t0, 3),
+                    findings=[
+                        CheckFinding(
+                            category="execution",
+                            name="worker_protocol",
+                            passed=False,
+                            detail=f"Invalid worker JSON output: {raw_out[:240]}",
+                        )
+                    ],
+                    failure_bucket="kernel_runtime_error",
+                )

@@ -1,0 +1,132 @@
+{
+  "base_model": "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "sft_warmstart_examples": 40,
+  "sft_steps": 15,
+  "sft_time_s": 37.53,
+  "grpo_prompt_pool": 160,
+  "grpo_steps": 50,
+  "num_generations": 4,
+  "total_online_rollouts": 200,
+  "online_anti_cheat_blocks": 76,
+  "online_rollout_buckets": {
+    "kernel_runtime_error": 41,
+    "bbox_or_alignment_error": 91,
+    "clearance_blocked": 19,
+    "disconnected_solids": 21,
+    "syntax_or_import_error": 20,
+    "non_manifold_or_open_mesh": 1,
+    "keepout_violation": 4,
+    "none": 3
+  },
+  "grpo_time_s": 607.78,
+  "peak_vram_gb": 8.133,
+  "eval_ood": {
+    "base": {
+      "tag": "base_ood",
+      "tasks": 20,
+      "hard_valid_pct": 35.0,
+      "pass_at_1_pct": 0.0,
+      "mean_verifier_reward": 0.193,
+      "mean_shaped_reward": 0.232,
+      "mean_brep_iou_valid": 0.741,
+      "mean_chamfer_mm_valid": 1.977,
+      "failure_buckets": {
+        "kernel_runtime_error": 10,
+        "clearance_blocked": 5,
+        "syntax_or_import_error": 3,
+        "bbox_or_alignment_error": 2
+      }
+    },
+    "sft_warm": {
+      "tag": "sft_warm_ood",
+      "tasks": 20,
+      "hard_valid_pct": 45.0,
+      "pass_at_1_pct": 0.0,
+      "mean_verifier_reward": 0.244,
+      "mean_shaped_reward": 0.301,
+      "mean_brep_iou_valid": 0.61,
+      "mean_chamfer_mm_valid": 1.884,
+      "failure_buckets": {
+        "kernel_runtime_error": 6,
+        "bbox_or_alignment_error": 3,
+        "clearance_blocked": 6,
+        "syntax_or_import_error": 3,
+        "disconnected_solids": 2
+      }
+    },
+    "grpo": {
+      "tag": "grpo_ood",
+      "tasks": 20,
+      "hard_valid_pct": 60.0,
+      "pass_at_1_pct": 5.0,
+      "mean_verifier_reward": 0.333,
+      "mean_shaped_reward": 0.405,
+      "mean_brep_iou_valid": 0.386,
+      "mean_chamfer_mm_valid": 4.458,
+      "failure_buckets": {
+        "none": 1,
+        "bbox_or_alignment_error": 8,
+        "kernel_runtime_error": 4,
+        "clearance_blocked": 1,
+        "syntax_or_import_error": 2,
+        "keepout_violation": 2,
+        "disconnected_solids": 2
+      }
+    }
+  },
+  "eval_heldout": {
+    "base": {
+      "tag": "base_heldout",
+      "tasks": 20,
+      "hard_valid_pct": 30.0,
+      "pass_at_1_pct": 0.0,
+      "mean_verifier_reward": 0.158,
+      "mean_shaped_reward": 0.201,
+      "mean_brep_iou_valid": 0.746,
+      "mean_chamfer_mm_valid": 2.169,
+      "failure_buckets": {
+        "clearance_blocked": 2,
+        "kernel_runtime_error": 9,
+        "bbox_or_alignment_error": 4,
+        "disconnected_solids": 3,
+        "syntax_or_import_error": 2
+      }
+    },
+    "sft_warm": {
+      "tag": "sft_warm_heldout",
+      "tasks": 20,
+      "hard_valid_pct": 65.0,
+      "pass_at_1_pct": 15.0,
+      "mean_verifier_reward": 0.423,
+      "mean_shaped_reward": 0.482,
+      "mean_brep_iou_valid": 0.622,
+      "mean_chamfer_mm_valid": 2.034,
+      "failure_buckets": {
+        "none": 3,
+        "bbox_or_alignment_error": 5,
+        "kernel_runtime_error": 2,
+        "non_manifold_or_open_mesh": 1,
+        "clearance_blocked": 5,
+        "syntax_or_import_error": 4
+      }
+    },
+    "grpo": {
+      "tag": "grpo_heldout",
+      "tasks": 20,
+      "hard_valid_pct": 75.0,
+      "pass_at_1_pct": 0.0,
+      "mean_verifier_reward": 0.382,
+      "mean_shaped_reward": 0.477,
+      "mean_brep_iou_valid": 0.433,
+      "mean_chamfer_mm_valid": 2.406,
+      "failure_buckets": {
+        "bbox_or_alignment_error": 11,
+        "clearance_blocked": 4,
+        "kernel_runtime_error": 4,
+        "disconnected_solids": 1
+      }
+    }
+  },
+  "total_wall_s": 1745.2
+}

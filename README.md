@@ -38,27 +38,35 @@ At 9B, adding 4-view rendered feedback (`vision_loop`) lifts full engineering pa
 
 Under a 400 N cantilevered load on an Al 6061-T6 L-bracket (`t3_gusseted_l_bracket`), the `C3D10` solver rejects an un-gusseted bracket (`p99 von Mises 143.6 MPa`, `0.901 mm` tip deflection, `SF 1.92`) and passes the gusseted redesign (`49.5 MPa` (`-65.5%`), `0.135 mm` deflection (`-85.1%`), `SF 5.57`).
 
-## 3. Industrial STEP Corpus Audit (857 Real Parts)
+## 3. Industrial STEP Corpus Audit (10,857 Real Parts — Public Hugging Face Dataset)
 
-![Audit of 857 industrial STEP files from jhlee11/BRepGround](benchmarks/figures/brepground_audit.png)
+Published Parquet audit dataset: **[`Davinmk/brepground-dfm-audit`](https://huggingface.co/datasets/Davinmk/brepground-dfm-audit)** (CC BY 4.0)
 
-Running `scripts/audit_hf_brepground.py` over `857` real industrial STEP files from `jhlee11/BRepGround` (`test-00001-of-00002.zip`, 6 CPU workers):
+![Audit of 10,857 industrial STEP files from jhlee11/BRepGround](benchmarks/figures/brepground_10k_audit.png)
 
-- **Throughput:** `199.7 s` total (`4.29 parts/s` / **`15,451 parts/hour`**).
-- **Validity breakdown:** `100.0%` STEP import, `99.6%` BRepCheck valid, **`82.4%` (`706/857`)** clean single-solid watertight, `9.2%` (`79`) non-manifold/open mesh, `8.1%` (`69`) multi-solid/disconnected, `0.4%` (`3`) invalid B-Rep topology.
-- **DFM profile:** median p05 wall thickness `3.81 mm`, mean 45-degree overhang `6.1%`, mean 3-axis CNC accessibility `68.8%` single-setup / `93.5%` dual-setup, max topological genus `25`.
-- On a separate 204-part controlled synthetic defect stress suite (`26,092 parts/hour`, 4 workers), the verifier caught `100.0%` of planted defects across all 4 defect categories with `0` false positives.
+Running `scripts/audit_brepground_scale.py` over **`10,857` real industrial STEP files** across 6 shards of `jhlee11/BRepGround` (8 OS processes):
 
-## 4. Verifier-Gated 4-Bit BF16 QLoRA Experiment (RTX 5070 Ti)
+- **Throughput:** `449.4 s` total (**`86,974 parts/hour`**, `0.298 s/part` mean CPU, `0` crashes/timeouts).
+- **Validity breakdown:** `100.0%` STEP import, `99.73%` OpenCASCADE `BRepCheck` valid, **`82.56%` (`8,964`)** clean single-solid watertight, **`17.44%` (`1,893`)** failing single-solid watertight validity (`941` multi-solid/disconnected, `918` non-manifold/open mesh, `29` invalid B-Rep topology, `5` STEP round-trip drift errors).
+- **DFM profile:** `4.48%` thin-walled (`p05 < 1.0 mm`), median p05 wall thickness `3.99 mm`, mean 45-degree overhang `6.4%`, mean 3-axis CNC accessibility `68.3%` single-setup (`+Z`) / `93.0%` dual-setup (`±Z`), max topological genus `42`.
 
-![4-bit BF16 QLoRA held-out parametric generalization lift](benchmarks/figures/qlora_heldout_lift.png)
+## 4. Online Verifier-Rewarded GRPO (RLVR) & 4-Bit QLoRA (RTX 5070 Ti)
 
-Using `scripts/run_qlora_experiment.py` on strictly disjoint parametric variant splits (`200` train examples from seeds `100..139` vs `20` sealed held-out parts from seeds `9000..9003` across 5 mechanical families — testing in-distribution unseen-parameter generalization, not unconstrained OOD synthesis):
+Published LoRA adapter: **[`Davinmk/qwen25-coder-3b-cad-grpo`](https://huggingface.co/Davinmk/qwen25-coder-3b-cad-grpo)**
 
-| Checkpoint (`Qwen2.5-Coder-3B-Instruct` 4-bit) | Hard Valid (%) | Pass@1 (%) | Mean B-Rep IoU (valid) | Mean Reward |
-|---|---:|---:|---:|---:|
-| Base model (before tuning) | 30.0% (6/20) | 0.0% (0/20) | 0.902 | 0.172 |
-| QLoRA-tuned (`r=16`, 75 steps, `110.1 s`, `6.28 GB` peak VRAM) | **100.0% (20/20)** | **100.0% (20/20)** | **1.000** | **1.000** |
+![Online Verifier-Rewarded GRPO on OpenCASCADE CAD synthesis](benchmarks/figures/grpo_rlvr_results.png)
+
+Using `scripts/run_grpo_rlvr.py` + persistent sandbox verifier bridge `scripts/grpo_reward_server.py` (`Qwen2.5-Coder-3B-Instruct` 4-bit BF16, `r=16`, `8.13 GB` peak VRAM): 15-step SFT syntax warmstart on 40 disjoint parametric parts followed by **50 online GRPO steps (`200` live OpenCASCADE-verified rollouts in `608 s`, blocking `76` anti-cheat/constraint violations)**, evaluated strictly out-of-distribution on all **20 unseen hand-crafted Tier 1–4 assemblies** plus 20 held-out parametric parts:
+
+| Checkpoint (`Qwen2.5-Coder-3B` 4-bit) | OOD Tier 1–4 Valid (%) | OOD Tier 1–4 Pass@1 (%) | OOD Mean Reward | Held-Out Param Valid (%) | Held-Out Param Pass@1 (%) |
+|---|---:|---:|---:|---:|---:|
+| Base model | 35.0% | 0.0% | 0.193 | 30.0% | 0.0% |
+| After SFT warmstart (15 steps) | 45.0% | 0.0% | 0.244 | 65.0% | 15.0% |
+| **After Online GRPO (50 steps / 200 rollouts)** | **60.0%** | **5.0%** | **0.333** | **75.0%** | 0.0% |
+
+**Honest finding:** Online GRPO rapidly improves topological/B-Rep validity (`35% -> 60%` OOD, `30% -> 75%` held-out) and lifts OOD verifier reward `+72.5%` (`0.193 -> 0.333`), while revealing a classic RLVR reward-shaping tradeoff: awarding partial credit for valid solids pushes the 3B policy toward compiling safe valid solids at the expense of exact sub-millimeter assembly coordinates (`bbox_or_alignment_error` accounts for 91/200 rollouts). This directly motivates hybrid neuro-symbolic synthesis ([`Davinmk1/neurocad`](https://github.com/Davinmk1/neurocad)), where the LLM proposes topology and an analytical SDF solver resolves continuous dimensions.
+
+For in-distribution unseen-parameter memorization/generalization comparison, a separate 75-step 4-bit QLoRA run (`scripts/run_qlora_experiment.py`, `200` train variants vs `20` unseen-parameter variants across the same 5 families) lifts held-out pass@1 from `0%` (`30%` valid) to `100%` (`6.28 GB` VRAM, `110.1 s`).
 
 ## Usage
 

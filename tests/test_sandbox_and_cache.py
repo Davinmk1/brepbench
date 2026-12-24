@@ -53,3 +53,17 @@ def test_sandbox_enforces_timeout() -> None:
     res = sandbox.evaluate("while True:\n    pass\n", use_cache=False)
     assert res.exec_ok is False
     assert res.exec_error is not None and "timeout" in res.exec_error.lower()
+
+
+def test_candidate_print_does_not_corrupt_rpc() -> None:
+    sandbox = CADSandbox(backend="subprocess", timeout_s=15.0)
+    code = (
+        "import build123d as b3d\n"
+        "result = b3d.Box(20.0, 15.0, 10.0)\n"
+        "print(result)\n"
+        "print('{\"not_a_verify_result\": true}')\n"
+    )
+    res = sandbox.evaluate(code, compute_ref_similarity=False, use_cache=False)
+    assert res.exec_ok is True
+    assert res.hard_valid is True
+    assert abs(res.volume_mm3 - 3000.0) < 1e-3

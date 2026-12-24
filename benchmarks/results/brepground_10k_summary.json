@@ -1,0 +1,31 @@
+{
+  "source_dataset": "huggingface:jhlee11/BRepGround (CC BY 4.0)",
+  "shards_audited": 6,
+  "audited_parts": 10857,
+  "workers": 8,
+  "total_wall_s": 449.39,
+  "throughput_parts_per_hour": 86974.0,
+  "mean_per_part_cpu_s": 0.298,
+  "step_import_ok_pct": 100.0,
+  "brep_valid_pct": 99.73,
+  "single_solid_pct": 91.31,
+  "multi_solid_assembly_pct": 8.68,
+  "step_roundtrip_ok_pct": 99.68,
+  "watertight_manifold_mesh_pct": 89.67,
+  "hard_valid_single_solid_pct": 82.56,
+  "defect_rate_pct": 17.44,
+  "thin_wall_lt_1mm_pct": 4.48,
+  "median_wall_p05_mm": 3.99,
+  "mean_45deg_overhang_pct": 6.4,
+  "mean_cnc_top_accessible_pct": 68.3,
+  "mean_cnc_dual_setup_accessible_pct": 93.0,
+  "median_genus": 0.0,
+  "max_genus": 42,
+  "failure_buckets": {
+    "none": 8964,
+    "disconnected_solids": 941,
+    "non_manifold_or_open_mesh": 918,
+    "invalid_brep_topology": 29,
+    "step_roundtrip_error": 5
+  }
+}
