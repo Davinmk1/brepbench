@@ -1,0 +1,20 @@
+{
+  "total_parts": 204,
+  "valid_parts": 102,
+  "corrupted_parts": 102,
+  "workers": 4,
+  "elapsed_s": 28.15,
+  "throughput_parts_per_sec": 7.25,
+  "throughput_parts_per_hour": 26092.0,
+  "defect_catch_recall_pct": 100.0,
+  "valid_pass_specificity_pct": 100.0,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "hard_gate_zero_reward_on_disconnected": true,
+  "detected_failure_buckets": {
+    "clearance_blocked": 34,
+    "bbox_or_alignment_error": 17,
+    "disconnected_solids": 34,
+    "keepout_violation": 17
+  }
+}

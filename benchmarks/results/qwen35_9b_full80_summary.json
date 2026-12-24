@@ -1,0 +1,147 @@
+{
+  "groups": [
+    {
+      "model": "qwen3.5-9b",
+      "condition": "diagnostic_loop",
+      "tasks": 20,
+      "first_attempt_valid_pct": 85.0,
+      "final_valid_pct": 85.0,
+      "first_attempt_pass_pct": 10.0,
+      "final_pass_pct": 15.0,
+      "mean_turns": 3.65,
+      "mean_reward": 0.548,
+      "mean_brep_iou_valid": 0.758,
+      "mean_chamfer_mm_valid": 1.393,
+      "mean_completion_tokens": 2681.2,
+      "mean_wall_s": 34.93,
+      "tier_breakdown": {
+        "tier_1": "2/5",
+        "tier_2": "1/5",
+        "tier_3": "0/5",
+        "tier_4": "0/5"
+      },
+      "initial_failures": {
+        "bbox_or_alignment_error": 6,
+        "clearance_blocked": 8,
+        "syntax_or_import_error": 1,
+        "disconnected_solids": 1,
+        "keepout_violation": 1,
+        "non_manifold_or_open_mesh": 1
+      },
+      "final_failures": {
+        "bbox_or_alignment_error": 5,
+        "clearance_blocked": 8,
+        "syntax_or_import_error": 1,
+        "disconnected_solids": 1,
+        "keepout_violation": 1,
+        "non_manifold_or_open_mesh": 1
+      }
+    },
+    {
+      "model": "qwen3.5-9b",
+      "condition": "kernel_loop",
+      "tasks": 20,
+      "first_attempt_valid_pct": 90.0,
+      "final_valid_pct": 100.0,
+      "first_attempt_pass_pct": 15.0,
+      "final_pass_pct": 20.0,
+      "mean_turns": 3.45,
+      "mean_reward": 0.658,
+      "mean_brep_iou_valid": 0.744,
+      "mean_chamfer_mm_valid": 1.434,
+      "mean_completion_tokens": 2547.0,
+      "mean_wall_s": 30.39,
+      "tier_breakdown": {
+        "tier_1": "2/5",
+        "tier_2": "1/5",
+        "tier_3": "1/5",
+        "tier_4": "0/5"
+      },
+      "initial_failures": {
+        "bbox_or_alignment_error": 5,
+        "clearance_blocked": 8,
+        "keepout_violation": 2,
+        "kernel_runtime_error": 1,
+        "syntax_or_import_error": 1
+      },
+      "final_failures": {
+        "bbox_or_alignment_error": 6,
+        "clearance_blocked": 9,
+        "keepout_violation": 1
+      }
+    },
+    {
+      "model": "qwen3.5-9b",
+      "condition": "one_shot",
+      "tasks": 20,
+      "first_attempt_valid_pct": 60.0,
+      "final_valid_pct": 60.0,
+      "first_attempt_pass_pct": 5.0,
+      "final_pass_pct": 5.0,
+      "mean_turns": 1.0,
+      "mean_reward": 0.358,
+      "mean_brep_iou_valid": 0.722,
+      "mean_chamfer_mm_valid": 1.06,
+      "mean_completion_tokens": 696.2,
+      "mean_wall_s": 8.19,
+      "tier_breakdown": {
+        "tier_1": "1/5",
+        "tier_2": "0/5",
+        "tier_3": "0/5",
+        "tier_4": "0/5"
+      },
+      "initial_failures": {
+        "clearance_blocked": 7,
+        "volume_out_of_range": 1,
+        "syntax_or_import_error": 1,
+        "bbox_or_alignment_error": 2,
+        "kernel_runtime_error": 6,
+        "keepout_violation": 1,
+        "non_manifold_or_open_mesh": 1
+      },
+      "final_failures": {
+        "clearance_blocked": 7,
+        "volume_out_of_range": 1,
+        "syntax_or_import_error": 1,
+        "bbox_or_alignment_error": 2,
+        "kernel_runtime_error": 6,
+        "keepout_violation": 1,
+        "non_manifold_or_open_mesh": 1
+      }
+    },
+    {
+      "model": "qwen3.5-9b",
+      "condition": "vision_loop",
+      "tasks": 20,
+      "first_attempt_valid_pct": 85.0,
+      "final_valid_pct": 95.0,
+      "first_attempt_pass_pct": 5.0,
+      "final_pass_pct": 25.0,
+      "mean_turns": 3.65,
+      "mean_reward": 0.672,
+      "mean_brep_iou_valid": 0.834,
+      "mean_chamfer_mm_valid": 0.9,
+      "mean_completion_tokens": 3241.6,
+      "mean_wall_s": 42.35,
+      "tier_breakdown": {
+        "tier_1": "1/5",
+        "tier_2": "2/5",
+        "tier_3": "1/5",
+        "tier_4": "1/5"
+      },
+      "initial_failures": {
+        "clearance_blocked": 10,
+        "bbox_or_alignment_error": 3,
+        "keepout_violation": 3,
+        "kernel_runtime_error": 3
+      },
+      "final_failures": {
+        "clearance_blocked": 9,
+        "bbox_or_alignment_error": 2,
+        "keepout_violation": 3,
+        "syntax_or_import_error": 1
+      }
+    }
+  ],
+  "total_episodes": 80
+}

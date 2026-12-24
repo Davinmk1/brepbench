@@ -1,0 +1,27 @@
+{
+  "source_dataset": "huggingface:jhlee11/BRepGround (test-00001-of-00002.zip)",
+  "audited_parts": 857,
+  "workers": 6,
+  "elapsed_s": 199.67,
+  "throughput_parts_per_sec": 4.29,
+  "throughput_parts_per_hour": 15451.0,
+  "step_import_ok_pct": 100.0,
+  "brep_valid_pct": 99.6,
+  "single_solid_pct": 91.7,
+  "multi_solid_assembly_pct": 8.3,
+  "step_roundtrip_ok_pct": 99.6,
+  "watertight_manifold_mesh_pct": 89.3,
+  "hard_valid_single_solid_pct": 82.4,
+  "median_wall_p05_mm": 3.81,
+  "mean_45deg_overhang_pct": 6.1,
+  "mean_cnc_top_accessible_pct": 68.8,
+  "mean_cnc_dual_setup_accessible_pct": 93.5,
+  "median_genus": 0.0,
+  "max_genus": 25,
+  "failure_buckets": {
+    "non_manifold_or_open_mesh": 79,
+    "none": 706,
+    "disconnected_solids": 69,
+    "invalid_brep_topology": 3
+  }
+}

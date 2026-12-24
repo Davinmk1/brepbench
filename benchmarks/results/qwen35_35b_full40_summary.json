@@ -1,0 +1,75 @@
+{
+  "groups": [
+    {
+      "model": "qwen3.5-35b-a3b",
+      "condition": "diagnostic_loop",
+      "tasks": 20,
+      "first_attempt_valid_pct": 70.0,
+      "final_valid_pct": 70.0,
+      "first_attempt_pass_pct": 20.0,
+      "final_pass_pct": 45.0,
+      "mean_turns": 3.15,
+      "mean_reward": 0.602,
+      "mean_brep_iou_valid": 0.91,
+      "mean_chamfer_mm_valid": 0.254,
+      "mean_completion_tokens": 3223.1,
+      "mean_wall_s": 67.89,
+      "tier_breakdown": {
+        "tier_1": "3/5",
+        "tier_2": "2/5",
+        "tier_3": "2/5",
+        "tier_4": "2/5"
+      },
+      "initial_failures": {
+        "clearance_blocked": 8,
+        "disconnected_solids": 2,
+        "kernel_runtime_error": 2,
+        "syntax_or_import_error": 2,
+        "keepout_violation": 2
+      },
+      "final_failures": {
+        "clearance_blocked": 3,
+        "syntax_or_import_error": 3,
+        "disconnected_solids": 2,
+        "kernel_runtime_error": 1,
+        "keepout_violation": 2
+      }
+    },
+    {
+      "model": "qwen3.5-35b-a3b",
+      "condition": "one_shot",
+      "tasks": 20,
+      "first_attempt_valid_pct": 60.0,
+      "final_valid_pct": 60.0,
+      "first_attempt_pass_pct": 20.0,
+      "final_pass_pct": 20.0,
+      "mean_turns": 1.0,
+      "mean_reward": 0.444,
+      "mean_brep_iou_valid": 0.911,
+      "mean_chamfer_mm_valid": 0.288,
+      "mean_completion_tokens": 731.3,
+      "mean_wall_s": 14.74,
+      "tier_breakdown": {
+        "tier_1": "2/5",
+        "tier_2": "2/5",
+        "tier_3": "0/5",
+        "tier_4": "0/5"
+      },
+      "initial_failures": {
+        "clearance_blocked": 7,
+        "kernel_runtime_error": 5,
+        "syntax_or_import_error": 1,
+        "keepout_violation": 1,
+        "disconnected_solids": 2
+      },
+      "final_failures": {
+        "clearance_blocked": 7,
+        "kernel_runtime_error": 5,
+        "syntax_or_import_error": 1,
+        "keepout_violation": 1,
+        "disconnected_solids": 2
+      }
+    }
+  ],
+  "total_episodes": 40
+}

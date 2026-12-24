@@ -1,0 +1,29 @@
+{
+  "base_model": "unsloth/Qwen2.5-Coder-3B-Instruct-bnb-4bit",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "train_examples_disjoint": 200,
+  "heldout_tasks_sealed": 20,
+  "qlora_steps": 75,
+  "lora_r": 16,
+  "train_time_s": 110.08,
+  "peak_vram_gb": 6.278,
+  "initial_loss": 1.7338,
+  "final_loss": 0.0173,
+  "base_heldout": {
+    "tasks": 20,
+    "hard_valid_pct": 30.0,
+    "pass_at_1_pct": 0.0,
+    "mean_reward": 0.172,
+    "mean_brep_iou_valid": 0.902
+  },
+  "tuned_heldout": {
+    "tasks": 20,
+    "hard_valid_pct": 100.0,
+    "pass_at_1_pct": 100.0,
+    "mean_reward": 1.0,
+    "mean_brep_iou_valid": 1.0
+  },
+  "delta_pass_at_1_pts": 100.0,
+  "delta_hard_valid_pts": 70.0,
+  "total_wall_s": 410.3
+}

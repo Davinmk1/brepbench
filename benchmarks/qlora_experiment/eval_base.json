@@ -1,0 +1,189 @@
+{
+  "tasks": 20,
+  "hard_valid_pct": 30.0,
+  "pass_at_1_pct": 0.0,
+  "mean_reward": 0.172,
+  "mean_brep_iou_valid": 0.902,
+  "rows": [
+    {
+      "task_id": "ho_plate_9000_0",
+      "hard_valid": true,
+      "functional_passed": false,
+      "brep_iou": 0.9808,
+      "chamfer_mm": 0.065,
+      "reward": 0.5962,
+      "failure_bucket": "clearance_blocked"
+    },
+    {
+      "task_id": "ho_hub_9000_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_heatsink_9000_0",
+      "hard_valid": true,
+      "functional_passed": false,
+      "brep_iou": 0.6,
+      "chamfer_mm": 2.035,
+      "reward": 0.6389,
+      "failure_bucket": "bbox_or_alignment_error"
+    },
+    {
+      "task_id": "ho_lbracket_9000_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "syntax_or_import_error"
+    },
+    {
+      "task_id": "ho_collar_9000_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "disconnected_solids"
+    },
+    {
+      "task_id": "ho_plate_9001_0",
+      "hard_valid": true,
+      "functional_passed": false,
+      "brep_iou": 0.9614,
+      "chamfer_mm": 0.057,
+      "reward": 0.5577,
+      "failure_bucket": "clearance_blocked"
+    },
+    {
+      "task_id": "ho_hub_9001_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_heatsink_9001_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_lbracket_9001_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_collar_9001_0",
+      "hard_valid": true,
+      "functional_passed": false,
+      "brep_iou": 0.9372,
+      "chamfer_mm": 0.175,
+      "reward": 0.6,
+      "failure_bucket": "clearance_blocked"
+    },
+    {
+      "task_id": "ho_plate_9002_0",
+      "hard_valid": true,
+      "functional_passed": false,
+      "brep_iou": 0.9797,
+      "chamfer_mm": 0.048,
+      "reward": 0.5962,
+      "failure_bucket": "clearance_blocked"
+    },
+    {
+      "task_id": "ho_hub_9002_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_heatsink_9002_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_lbracket_9002_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_collar_9002_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "disconnected_solids"
+    },
+    {
+      "task_id": "ho_plate_9003_0",
+      "hard_valid": true,
+      "functional_passed": false,
+      "brep_iou": 0.9529,
+      "chamfer_mm": 0.111,
+      "reward": 0.4423,
+      "failure_bucket": "bbox_or_alignment_error"
+    },
+    {
+      "task_id": "ho_hub_9003_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_heatsink_9003_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "kernel_runtime_error"
+    },
+    {
+      "task_id": "ho_lbracket_9003_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "syntax_or_import_error"
+    },
+    {
+      "task_id": "ho_collar_9003_0",
+      "hard_valid": false,
+      "functional_passed": false,
+      "brep_iou": null,
+      "chamfer_mm": null,
+      "reward": 0.0,
+      "failure_bucket": "disconnected_solids"
+    }
+  ]
+}

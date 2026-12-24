@@ -1,0 +1,189 @@
+{
+  "tasks": 20,
+  "hard_valid_pct": 100.0,
+  "pass_at_1_pct": 100.0,
+  "mean_reward": 1.0,
+  "mean_brep_iou_valid": 1.0,
+  "rows": [
+    {
+      "task_id": "ho_plate_9000_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_hub_9000_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_heatsink_9000_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_lbracket_9000_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_collar_9000_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_plate_9001_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_hub_9001_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_heatsink_9001_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_lbracket_9001_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_collar_9001_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_plate_9002_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_hub_9002_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_heatsink_9002_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_lbracket_9002_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_collar_9002_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_plate_9003_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_hub_9003_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_heatsink_9003_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_lbracket_9003_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    },
+    {
+      "task_id": "ho_collar_9003_0",
+      "hard_valid": true,
+      "functional_passed": true,
+      "brep_iou": 1.0,
+      "chamfer_mm": 0.0,
+      "reward": 1.0,
+      "failure_bucket": "none"
+    }
+  ]
+}
