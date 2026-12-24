@@ -7,9 +7,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgl1 \
     libglu1-mesa \
+    libx11-6 \
     libxrender1 \
     libxext6 \
     libsm6 \
+    libxcursor1 \
+    libxft2 \
+    libxinerama1 \
     libfontconfig1 \
     && rm -rf /var/lib/apt/lists/*
 

@@ -90,13 +90,16 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      max-height: 45vh;
+      overflow-y: auto;
+      padding-right: 3px;
     }
     .dataset-btn {
       text-align: left;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 9px 10px;
+      padding: 7px 9px;
       cursor: pointer;
       transition: border-color 0.12s, background-color 0.12s;
     }
@@ -284,10 +287,11 @@
         <a href="https://github.com/Davinmk1/topo2cad" target="_blank">topo2cad</a>
         <a href="https://github.com/Davinmk1/meshprobe" target="_blank">meshprobe</a>
         <a href="https://github.com/Davinmk1/injmap" target="_blank">injmap</a>
-        <a href="https://github.com/Davinmk1/scan2brep" target="_blank">scan2brep</a>
         <a href="https://github.com/Davinmk1/diffcsg" target="_blank">diffcsg</a>
         <a href="https://github.com/Davinmk1/evalguard" target="_blank">evalguard</a>
         <a href="https://github.com/Davinmk1/rolloutd" target="_blank">rolloutd</a>
+        <a href="https://github.com/Davinmk1/covopt" target="_blank">covopt</a>
+        <a href="https://github.com/Davinmk1/l2sim" target="_blank">l2sim</a>
       </nav>
     </header>
 
@@ -423,16 +427,6 @@
         desc: 'Scalable Locally Injective Mapping (Rabinovich et al.) with exact quadratic inversion-free line search guaranteeing det(J) > 0 on every triangle.',
         cmap: 'turbo',
         unit: 'Symmetric Dirichlet E_SD'
-      },
-      {
-        id: 'scan2brep',
-        file: 'data/scan2brep_showcase.json',
-        title: 'scan2brep: Noisy Scan to B-Rep',
-        tag: 'CAD',
-        sub: 'RANSAC + Levenberg-Marquardt primitive fit -> STEP solid',
-        desc: 'Editable OpenCASCADE B-Rep solid reconstructed directly from a noisy unstructured 3D point cloud via analytic plane and cylinder fitting.',
-        cmap: 'solid',
-        solidColor: 0x0f766e
       },
       {
         id: 'diffcsg',
