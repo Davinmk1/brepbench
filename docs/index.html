@@ -419,6 +419,10 @@
           <button class="small-btn" id="btnSpin">Rotate</button>
           <button class="small-btn" id="btnReset">Reset</button>
         </div>
+        <div class="btn-row" style="grid-template-columns: 1fr 1fr;">
+          <button class="small-btn" id="btnZoomIn">Zoom +</button>
+          <button class="small-btn" id="btnZoomOut">Zoom −</button>
+        </div>
       </div>
 
       <div class="metrics">
@@ -443,7 +447,7 @@
           <span id="cbMax">1</span>
         </div>
       </div>
-      <div class="hint">Drag to orbit · Scroll to zoom · Scroll page below for repositories</div>
+      <div class="hint">Drag to orbit · Ctrl+scroll or Zoom ± to zoom · Scroll freely to browse page</div>
     </div>
   </section>
 
@@ -681,6 +685,20 @@
     const controls = new OrbitControls(camera, canvas);
     controls.enableDamping = true;
     controls.dampingFactor = 0.07;
+    controls.enableZoom = false;
+
+    function zoomCamera(factor) {
+      const offset = camera.position.clone().sub(controls.target);
+      offset.multiplyScalar(factor);
+      camera.position.copy(controls.target).add(offset);
+      controls.update();
+    }
+    canvas.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        zoomCamera(e.deltaY > 0 ? 1.12 : 0.89);
+      }
+    }, { passive: false });
 
     scene.add(new THREE.HemisphereLight(0xffffff, 0x94a3b8, 0.95));
     const dir1 = new THREE.DirectionalLight(0xffffff, 0.9);
@@ -912,6 +930,8 @@
     document.getElementById('btnReset').addEventListener('click', () => {
       if (activeState?.box) fitCamera(activeState.box);
     });
+    document.getElementById('btnZoomIn').addEventListener('click', () => zoomCamera(0.82));
+    document.getElementById('btnZoomOut').addEventListener('click', () => zoomCamera(1.22));
 
     async function init() {
       const list = document.getElementById('datasetList');
